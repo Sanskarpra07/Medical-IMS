@@ -1,5 +1,9 @@
 -- setup.sql — Full Database Setup
 
+-- Create and select the database used by db.php
+CREATE DATABASE IF NOT EXISTS db_dummy;
+USE db_dummy;
+
 -- 1. Users table (Creates Table if it doesn't exist)
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
