@@ -54,12 +54,36 @@ INSERT IGNORE INTO categories (name, description) VALUES
     ('Vitamins',      'Vitamin and mineral supplements'),
     ('Cough & Cold',  'Medicines for cold, cough and fever');
 
-INSERT INTO products (product_name, description, price, stock, category_id) VALUES
-    ('Flexon',        'Common painkiller and fever reducer',     50.00,  75,  1),
-    ('Ibuprofen',     'Anti-inflammatory pain relief tablet',    35.00,  120, 1),
-    ('Amoxicillin',   'Broad-spectrum antibiotic capsule',       80.00,  60,  2),
-    ('Vitamin C',     '500mg Vitamin C effervescent tablet',     45.00,  200, 3),
-    ('Sinarest',      'Cough and cold relief tablet',            30.00,  8,   4);
+-- Guarded inserts: safe to re-run without duplicating sample products
+INSERT INTO products (product_name, description, price, stock, category_id)
+SELECT 'Flexon', 'Common painkiller and fever reducer', 50.00, 75, c.id
+FROM categories c
+WHERE c.name = 'Painkillers'
+  AND NOT EXISTS (SELECT 1 FROM products p WHERE p.product_name = 'Flexon');
+
+INSERT INTO products (product_name, description, price, stock, category_id)
+SELECT 'Ibuprofen', 'Anti-inflammatory pain relief tablet', 35.00, 120, c.id
+FROM categories c
+WHERE c.name = 'Painkillers'
+  AND NOT EXISTS (SELECT 1 FROM products p WHERE p.product_name = 'Ibuprofen');
+
+INSERT INTO products (product_name, description, price, stock, category_id)
+SELECT 'Amoxicillin', 'Broad-spectrum antibiotic capsule', 80.00, 60, c.id
+FROM categories c
+WHERE c.name = 'Antibiotics'
+  AND NOT EXISTS (SELECT 1 FROM products p WHERE p.product_name = 'Amoxicillin');
+
+INSERT INTO products (product_name, description, price, stock, category_id)
+SELECT 'Vitamin C', '500mg Vitamin C effervescent tablet', 45.00, 200, c.id
+FROM categories c
+WHERE c.name = 'Vitamins'
+  AND NOT EXISTS (SELECT 1 FROM products p WHERE p.product_name = 'Vitamin C');
+
+INSERT INTO products (product_name, description, price, stock, category_id)
+SELECT 'Sinarest', 'Cough and cold relief tablet', 30.00, 8, c.id
+FROM categories c
+WHERE c.name = 'Cough & Cold'
+  AND NOT EXISTS (SELECT 1 FROM products p WHERE p.product_name = 'Sinarest');
 
 -- Default login: admin / admin123  (password stored as bcrypt hash)
 INSERT IGNORE INTO users (username, password_eg, role) VALUES

@@ -178,7 +178,7 @@ $current_page = 'dashboard';
 </div>
 
 <!-- Bootstrap 5 JS -->
-<script src="assests/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Handles browser back button / bfcache -->
     <script>
